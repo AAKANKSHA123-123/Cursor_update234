@@ -1,0 +1,50 @@
+# .agents
+# Background agents configuration for automatic test execution
+# Version: 1.0
+
+background-agents:
+  # Product Catalog API Test Runner
+  - name: "product-catalog-test-runner"
+    description: "Runs pytest automatically for product_catalog_api on file save"
+    enabled: true
+    watch:
+      - "product_catalog_api/**/*.py"
+    actions:
+      - command: "cd product_catalog_api && python -m pytest -v"
+        when: "on-save"
+        working-directory: "product_catalog_api"
+        shell: true
+  
+  # Library Management API Test Runner
+  - name: "library-management-test-runner"
+    description: "Runs pytest automatically for library_management_api on file save"
+    enabled: true
+    watch:
+      - "library_management_api/**/*.py"
+    actions:
+      - command: "cd library_management_api && python -m pytest -v"
+        when: "on-save"
+        working-directory: "library_management_api"
+        shell: true
+  
+  # E-commerce API Test Runner
+  - name: "ecommerce-test-runner"
+    description: "Runs pytest automatically for ecommerce_api on file save"
+    enabled: true
+    watch:
+      - "ecommerce_api/**/*.py"
+    actions:
+      - command: "cd ecommerce_api && python -m pytest -v"
+        when: "on-save"
+        working-directory: "ecommerce_api"
+        shell: true
+  
+  # Documentation Updater
+  - name: "documentation-updater"
+    description: "Updates API docs when routes change"
+    enabled: false
+    watch:
+      - "**/app/routes/**/*.py"
+    actions:
+      - command: "Generate README updates"
+        when: "on-change"

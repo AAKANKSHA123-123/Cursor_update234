@@ -1,0 +1,23 @@
+# .agents.toml
+# TOML format alternative for background agents
+# Some systems prefer TOML over YAML
+
+version = "1.0"
+
+[[background-agents]]
+name = "auto-test-runner"
+description = "Runs pytest automatically on file changes"
+enabled = true
+
+[background-agents.watch]
+patterns = [
+  "product_catalog_api/**/*.py",
+  "library_management_api/**/*.py",
+  "ecommerce_api/**/*.py"
+]
+
+[[background-agents.actions]]
+command = "cd product_catalog_api && python -m pytest -v"
+when = "on-save"
+working-directory = "product_catalog_api"
+shell = true
